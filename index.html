@@ -79,7 +79,7 @@ p { margin: 0; max-width: 60ch; }
 /* Warzone */
 .wz { background: var(--ink-2); padding: 6rem 0; border-top: 6px solid var(--wz-crimson); }
 .wz h2 { font-size: clamp(2.8rem, 9vw, 6.5rem); color: var(--wz-bone); }
-.wz h2 span { color: var(--crown); }
+.wz h2 .w > span { color: var(--crown); }
 .wz .lede { margin-top: 1rem; color: var(--bone-dim); }
 .cards { display: grid; gap: 1rem; margin-top: 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .card { background: var(--slate); padding: 1.5rem; clip-path: var(--chamfer); min-width: 0; }
@@ -92,7 +92,7 @@ p { margin: 0; max-width: 60ch; }
 .shorts { padding: 6rem 0; }
 .shorts-grid { display: grid; gap: 3rem; align-items: center; }
 .shorts h2 { font-size: clamp(2.8rem, 9vw, 6.5rem); }
-.shorts h2 span { color: var(--hot); }
+.shorts h2 .w > span { color: var(--hot); }
 .shorts p { margin-top: 1rem; color: var(--bone-dim); }
 .phones { display: flex; justify-content: center; gap: 1rem; }
 .phone { width: min(30%, 170px); aspect-ratio: 9 / 16; border-radius: var(--r-md); border: 3px solid var(--line); background: var(--ink-2); position: relative; overflow: hidden; }
@@ -110,6 +110,34 @@ p { margin: 0; max-width: 60ch; }
 .link-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 2rem 0 3rem; }
 .foot { color: var(--bone-dim); font-size: .9rem; }
 .foot p { margin-inline: auto; }
+
+
+/* Punch-ups */
+.w { display: inline-block; }
+.cam .stars { position: absolute; inset: 0 0 50% 0; background: radial-gradient(circle, var(--bone) 1px, transparent 1.5px) 0 0 / 38px 30px; opacity: .35; }
+.cam .skyline { position: absolute; inset: auto 0 22% 0; height: 30%; }
+.cam .scan { position: absolute; inset: 0 auto 0 0; width: 18%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cam) 45%, transparent), transparent); opacity: 0; }
+.wz, .shorts, .links, .hero { overflow: clip; }
+.rate { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .8rem; margin-top: 2rem; font-family: var(--display); text-transform: uppercase; }
+.rate-q { font-size: 1.4rem; letter-spacing: .08em; color: var(--bone-dim); flex-basis: 100%; }
+.rate b { font-weight: 400; font-size: clamp(5rem, 22vw, 11rem); line-height: .8; color: var(--crown); font-variant-numeric: tabular-nums; min-width: 2ch; }
+.rate-of { font-size: 2.4rem; color: var(--wz-bone); }
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .slam .w { opacity: 0; transform: translateY(-.5em) scale(1.35); transition: opacity .25s ease-out, transform .35s cubic-bezier(.2,1.6,.4,1); transition-delay: calc(var(--i) * 110ms); }
+  html.motion .slam.in .w { opacity: 1; transform: none; }
+  html.motion .hero .word.slam { opacity: calc(1 - var(--t, 0) * 1.2); }
+  html.motion .hero .stamp { animation: thump .5s cubic-bezier(.2,1.8,.4,1) .45s both; }
+  @keyframes thump { from { opacity: 0; transform: rotate(-4deg) scale(2.4); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+  html.motion .cam .stars { transform: translateY(calc(var(--g, 0) * 10%)); }
+  html.motion .cam .skyline { transform: translateX(calc(var(--g, 0) * -3%)); }
+  html.motion .cam .sea { transform: translateY(calc(var(--g, 0) * -8%)); }
+  html.motion .cam .scan { opacity: .9; transform: translateX(calc(var(--g, 0) * 560%)); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  html.motion .fan .card { transform: translateX(calc((1 - var(--t, 1)) * var(--fx, 0) * 1%)) rotate(calc((1 - var(--t, 1)) * var(--fr, 0) * 1deg)); }
+  html.motion .fan .card:nth-child(1) { --fx: 60; --fr: -10; }
+  html.motion .fan .card:nth-child(3) { --fx: -60; --fr: 10; }
+}
 
 /* Motion: only with no-preference + html.motion; transform and opacity only. */
 @media (prefers-reduced-motion: no-preference) {
@@ -153,7 +181,7 @@ p { margin: 0; max-width: 60ch; }
   <span class="stamp" aria-hidden="true">LIVE</span>
   <div class="wrap">
     <img class="crown" src="assets/fuego-crown.png" alt="Kings and Coffee Fuego Crown" width="640" height="640">
-    <h1 class="word">Kings<span class="and">&amp;</span>Coffee</h1>
+    <h1 class="word slam"><span class="w" style="--i:0">Kings</span><span class="w and" style="--i:1">&amp;</span><span class="w" style="--i:2">Coffee</span></h1>
     <p>GTA VI and Call of Duty: Warzone. Clutches, dirty snipes, Vice City chaos, live.</p>
     <div class="ctas">
       <a class="btn" href="https://www.youtube.com/@KingsandCoffee">Watch on YouTube</a>
@@ -166,10 +194,10 @@ p { margin: 0; max-width: 60ch; }
   <div class="gta-stage">
     <div class="wrap gta-grid">
       <div class="cam" aria-hidden="true">
-        <div class="sun"></div>
+        <div class="stars"></div><div class="sun"></div><svg class="skyline" viewBox="0 0 400 60" preserveAspectRatio="none"><path fill="var(--dusk-mid)" d="M0 60V34h30v-14h18v14h26V14h14v20h40V26h22v-16h12v16h50V20h20v14h60V8h16v26h92v26z"/></svg>
         <svg class="palms" viewBox="0 0 400 120" preserveAspectRatio="none"><path fill="var(--ink)" d="M0 120V80h40l10-30 6 30h60l8-50 10 50h90l12-40 8 40h80l10-24 8 24h58v40z"/></svg>
         <div class="sea"></div>
-        <span class="follow">FOLLOW</span>
+        <span class="follow">FOLLOW</span><div class="scan"></div>
       </div>
       <div>
         <div class="beats">
@@ -186,9 +214,10 @@ p { margin: 0; max-width: 60ch; }
 <section class="wz" id="warzone" data-scene="wz" aria-labelledby="wz-h">
   <div class="wrap">
     <p class="kicker">Call of Duty</p>
-    <h2 id="wz-h">Warzone. <span>No mercy.</span></h2>
+    <h2 id="wz-h" class="slam"><span class="w" style="--i:0">Warzone.</span> <span class="w" style="--i:1"><span>No mercy.</span></span></h2>
     <p class="lede">Clutches, dirty snipes and full-squad wipes. Rate the play, 1 to 10.</p>
-    <div class="cards">
+    <div class="rate" aria-hidden="true"><span class="rate-q">How wrong was King?</span><b data-count>10</b><span class="rate-of">/10</span></div>
+    <div class="cards fan">
       <div class="card"><b>Clutches</b><p>One left, four to go. Hold your breath.</p><div class="bar"><i></i></div></div>
       <div class="card"><b>Dirty snipes</b><p>Long range, no scope of mercy.</p><div class="bar"><i></i></div></div>
       <div class="card"><b>Wipes</b><p>Whole squads, gone in seconds.</p><div class="bar"><i></i></div></div>
@@ -200,7 +229,7 @@ p { margin: 0; max-width: 60ch; }
   <div class="wrap shorts-grid">
     <div>
       <p class="kicker">Portrait streams</p>
-      <h2 id="sh-h">Shorts <span>live.</span></h2>
+      <h2 id="sh-h" class="slam"><span class="w" style="--i:0">Shorts</span> <span class="w" style="--i:1"><span>live.</span></span></h2>
       <p>Vertical live streams made for your phone. Catch them in the YouTube Shorts feed.</p>
       <p style="margin-top:1.5rem"><a class="btn" href="https://www.youtube.com/@KingsandCoffee/shorts">Watch Shorts</a></p>
     </div>
@@ -214,7 +243,7 @@ p { margin: 0; max-width: 60ch; }
 
 <section class="links" id="links" aria-labelledby="ln-h">
   <div class="wrap">
-    <h2 id="ln-h">Find the King</h2>
+    <h2 id="ln-h" class="slam"><span class="w" style="--i:0">Find</span> <span class="w" style="--i:1">the</span> <span class="w" style="--i:2">King</span></h2>
     <div class="link-row">
       <a class="btn" href="https://www.youtube.com/@KingsandCoffee">YouTube</a>
       <a class="btn ghost" href="https://www.twitch.tv/kingsandcoffee">Twitch</a>
@@ -263,11 +292,21 @@ p { margin: 0; max-width: 60ch; }
     } else {
       set(cam, "--g", clamp((vh - g.top) / (vh + g.height)));
     }
-    reveal.forEach((el) => {
+    drawCount(vh);
+  reveal.forEach((el) => {
       const r = el.getBoundingClientRect();
       const t = clamp((vh - r.top) / (vh * 0.5));
       (el.classList.contains("phones") ? [...el.children] : [el]).forEach((c) => set(c, "--t", t));
     });
+  };
+  const count = document.querySelector("[data-count]");
+  const wz = document.querySelector(".wz");
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("in", e.isIntersecting)), { threshold: 0.4 });
+  document.querySelectorAll(".slam").forEach((el) => io.observe(el));
+  const drawCount = (vh) => {
+    const r = wz.getBoundingClientRect();
+    const n = String(Math.max(1, Math.round(clamp((vh - r.top) / (vh * 0.9)) * 10)));
+    if (count.textContent !== n) count.textContent = n;
   };
   const req = () => { if (!frame) frame = requestAnimationFrame(draw); };
   addEventListener("scroll", req, { passive: true });
