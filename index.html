@@ -114,9 +114,8 @@ p { margin: 0; max-width: 60ch; }
 
 /* Punch-ups */
 .w { display: inline-block; }
-.cam .stars { position: absolute; inset: 0 0 50% 0; background: radial-gradient(circle, var(--bone) 1px, transparent 1.5px) 0 0 / 38px 30px; opacity: .35; }
 .cam .skyline { position: absolute; inset: auto 0 22% 0; height: 30%; }
-.cam .scan { position: absolute; inset: 0 auto 0 0; width: 18%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cam) 45%, transparent), transparent); opacity: 0; }
+.cam .scan { position: absolute; inset: 0 auto 0 0; width: 18%; width: 6%; background: color-mix(in srgb, var(--cam) 55%, transparent); opacity: 0; }
 .wz, .shorts, .links, .hero { overflow: clip; }
 .rate { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .8rem; margin-top: 2rem; font-family: var(--display); text-transform: uppercase; }
 .rate-q { font-size: 1.4rem; letter-spacing: .08em; color: var(--bone-dim); flex-basis: 100%; }
@@ -128,10 +127,9 @@ p { margin: 0; max-width: 60ch; }
   html.motion .hero .word.slam { opacity: calc(1 - var(--t, 0) * 1.2); }
   html.motion .hero .stamp { animation: thump .5s cubic-bezier(.2,1.8,.4,1) .45s both; }
   @keyframes thump { from { opacity: 0; transform: rotate(-4deg) scale(2.4); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
-  html.motion .cam .stars { transform: translateY(calc(var(--g, 0) * 10%)); }
-  html.motion .cam .skyline { transform: translateX(calc(var(--g, 0) * -3%)); }
+  html.motion   html.motion .cam .skyline { transform: translateX(calc(var(--g, 0) * -3%)); }
   html.motion .cam .sea { transform: translateY(calc(var(--g, 0) * -8%)); }
-  html.motion .cam .scan { opacity: .9; transform: translateX(calc(var(--g, 0) * 560%)); }
+  html.motion .cam .scan { opacity: .9; transform: translateX(calc(var(--g, 0) * 1600%)); }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
   html.motion .fan .card { transform: translateX(calc((1 - var(--t, 1)) * var(--fx, 0) * 1%)) rotate(calc((1 - var(--t, 1)) * var(--fr, 0) * 1deg)); }
@@ -194,7 +192,7 @@ p { margin: 0; max-width: 60ch; }
   <div class="gta-stage">
     <div class="wrap gta-grid">
       <div class="cam" aria-hidden="true">
-        <div class="stars"></div><div class="sun"></div><svg class="skyline" viewBox="0 0 400 60" preserveAspectRatio="none"><path fill="var(--dusk-mid)" d="M0 60V34h30v-14h18v14h26V14h14v20h40V26h22v-16h12v16h50V20h20v14h60V8h16v26h92v26z"/></svg>
+        <div class="sun"></div><svg class="skyline" viewBox="0 0 400 60" preserveAspectRatio="none"><path fill="var(--dusk-mid)" d="M0 60V34h30v-14h18v14h26V14h14v20h40V26h22v-16h12v16h50V20h20v14h60V8h16v26h92v26z"/></svg>
         <svg class="palms" viewBox="0 0 400 120" preserveAspectRatio="none"><path fill="var(--ink)" d="M0 120V80h40l10-30 6 30h60l8-50 10 50h90l12-40 8 40h80l10-24 8 24h58v40z"/></svg>
         <div class="sea"></div>
         <span class="follow">FOLLOW</span><div class="scan"></div>
