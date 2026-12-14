@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kings &amp; Coffee | GTA VI &amp; Warzone live</title>
+<meta name="description" content="Kings &amp; Coffee: GTA VI and Call of Duty: Warzone live streams, clutches and SHORTS LIVE.">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="assets/crown.svg" type="image/svg+xml">
+<style>
+:root {
+  --ink: #0B0B0D; --ink-2: #141418; --slate: #2B2F36; --line: #33363D;
+  --bone: #F7F8F1; --bone-dim: #B9BAB2;
+  --crown: #D91E18; --hot: #FF003A; --stamp: #ED230D;
+  --dusk-1: #1B1036; --dusk-2: #FF6A3D; --dusk-pink: #FF4FA3; --dusk-teal: #22D3C5; --cam: #2E7BFF;
+  --wz-crimson: #A3161A; --wz-bone: #E9E3D3;
+  --sub: #FFE44D;
+  --r-sm: 4px; --r-md: 8px;
+  --display: "Bebas Neue", "BebasNeue-Regular", Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --chamfer: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ink); color: var(--bone); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font: 400 1.05rem/1.6 var(--body); overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: .02em; line-height: .92; margin: 0; text-transform: uppercase; overflow-wrap: anywhere; }
+p { margin: 0; max-width: 60ch; }
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--bone); color: var(--ink); padding: .5rem 1rem; border-radius: var(--r-sm); }
+
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.3rem; font: 400 1.35rem/1 var(--display); letter-spacing: .06em; text-decoration: none; clip-path: var(--chamfer); background: var(--crown); color: var(--bone); transition: background .2s; }
+.btn:hover { background: var(--hot); }
+.btn.ghost { background: var(--slate); }
+.btn.ghost:hover { background: var(--line); }
+.btn:focus-visible { outline: 2px solid var(--sub); outline-offset: 3px; }
+.stamp { display: inline-block; font: 400 1.1rem/1 var(--display); letter-spacing: .12em; padding: .35rem .6rem; border: 3px solid var(--stamp); color: var(--stamp); border-radius: var(--r-sm); transform: rotate(-4deg); }
+.kicker { font: 400 1.2rem/1 var(--display); letter-spacing: .18em; color: var(--bone-dim); margin-bottom: 1rem; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--ink) 88%, transparent); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 60px; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; font: 400 1.6rem/1 var(--display); letter-spacing: .03em; font-style: italic; white-space: nowrap; }
+.brand svg { width: 30px; height: 30px; }
+.nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; font: 400 1.15rem/1 var(--display); letter-spacing: .08em; }
+.nav ul a { text-decoration: none; color: var(--bone-dim); }
+.nav ul a:hover { color: var(--bone); }
+@media (max-width: 640px) { .nav ul { display: none; } }
+
+/* Hero */
+.hero { position: relative; min-height: calc(100svh - 60px); display: grid; place-items: center; text-align: center; padding: 4rem 0; overflow: hidden; }
+.hero .crown { width: min(220px, 45vw); margin: 0 auto 1.5rem; }
+.word { font-size: clamp(3.4rem, 15vw, 11rem); font-style: italic; }
+.word .and { color: var(--hot); }
+.hero p { margin: 1.5rem auto 2rem; color: var(--bone-dim); font-size: 1.15rem; }
+.hero .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.hero .stamp { position: absolute; top: 2rem; right: 1.5rem; }
+
+/* GTA VI: pinned story */
+.gta { position: relative; background: linear-gradient(180deg, var(--ink), var(--dusk-1)); }
+.gta-stage { padding: 5rem 0; }
+.gta-grid { display: grid; gap: 2.5rem; align-items: center; }
+.cam { position: relative; aspect-ratio: 16 / 9; clip-path: var(--chamfer); background: linear-gradient(180deg, var(--dusk-1) 0%, #4A1E5C 45%, var(--dusk-2) 100%); overflow: hidden; }
+.cam::after { content: ""; position: absolute; inset: 0; border: 4px solid var(--cam); clip-path: var(--chamfer); pointer-events: none; }
+.cam .sun { position: absolute; left: 50%; bottom: 18%; width: 34%; aspect-ratio: 1; margin-left: -17%; border-radius: 50%; background: linear-gradient(180deg, var(--sub), var(--dusk-2)); }
+.cam .sea { position: absolute; inset: auto 0 0 0; height: 22%; background: var(--dusk-1); }
+.cam .palms { position: absolute; inset: auto 0 22% 0; height: 46%; }
+.cam .follow { position: absolute; left: 4%; top: 7%; font: 400 1rem/1 var(--display); letter-spacing: .12em; background: var(--cam); color: var(--bone); padding: .35rem .6rem; border-radius: var(--r-sm); }
+.beats { display: grid; gap: 2rem; }
+.beat h2 { font-size: clamp(2.6rem, 7vw, 5rem); }
+.beat h2 em { color: var(--dusk-pink); font-style: normal; }
+.beat p { margin-top: .8rem; color: var(--bone-dim); }
+.dots { display: none; }
+@media (min-width: 900px) { .gta-grid { grid-template-columns: 1.1fr 1fr; } }
+
+/* Warzone */
+.wz { background: var(--ink-2); padding: 6rem 0; border-top: 6px solid var(--wz-crimson); }
+.wz h2 { font-size: clamp(2.8rem, 9vw, 6.5rem); color: var(--wz-bone); }
+.wz h2 span { color: var(--crown); }
+.wz .lede { margin-top: 1rem; color: var(--bone-dim); }
+.cards { display: grid; gap: 1rem; margin-top: 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.card { background: var(--slate); padding: 1.5rem; clip-path: var(--chamfer); min-width: 0; }
+.card b { display: block; font: 400 2.4rem/1 var(--display); color: var(--wz-bone); letter-spacing: .03em; }
+.card p { margin-top: .5rem; color: var(--bone-dim); font-size: .98rem; }
+.card .bar { height: 4px; margin-top: 1.2rem; background: var(--line); }
+.card .bar i { display: block; height: 100%; width: 100%; background: var(--crown); transform-origin: left; }
+
+/* Shorts live */
+.shorts { padding: 6rem 0; }
+.shorts-grid { display: grid; gap: 3rem; align-items: center; }
+.shorts h2 { font-size: clamp(2.8rem, 9vw, 6.5rem); }
+.shorts h2 span { color: var(--hot); }
+.shorts p { margin-top: 1rem; color: var(--bone-dim); }
+.phones { display: flex; justify-content: center; gap: 1rem; }
+.phone { width: min(30%, 170px); aspect-ratio: 9 / 16; border-radius: var(--r-md); border: 3px solid var(--line); background: var(--ink-2); position: relative; overflow: hidden; }
+.phone:nth-child(2) { border-color: var(--crown); }
+.phone .tag { position: absolute; left: 8%; top: 6%; font: 400 .9rem/1 var(--display); letter-spacing: .1em; background: var(--crown); padding: .25rem .4rem; border-radius: var(--r-sm); }
+.phone .cap { position: absolute; left: 8%; right: 8%; bottom: 10%; height: 6%; background: var(--sub); border-radius: var(--r-sm); opacity: .9; }
+.phone .scene-a { position: absolute; inset: 20% 0 25% 0; background: linear-gradient(180deg, var(--dusk-1), var(--dusk-2)); }
+.phone .scene-b { position: absolute; inset: 20% 0 25% 0; background: linear-gradient(180deg, var(--slate), var(--wz-crimson)); }
+.phone .crown-mini { position: absolute; inset: 38% 30% auto 30%; }
+@media (min-width: 900px) { .shorts-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Links */
+.links { padding: 5rem 0 3rem; border-top: 1px solid var(--line); text-align: center; }
+.links h2 { font-size: clamp(2.4rem, 8vw, 5rem); }
+.link-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 2rem 0 3rem; }
+.foot { color: var(--bone-dim); font-size: .9rem; }
+.foot p { margin-inline: auto; }
+
+/* Motion: only with no-preference + html.motion; transform and opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .hero .crown { transform: translateY(calc(var(--t, 0) * 60px)) rotate(calc(var(--t, 0) * -8deg)); }
+  html.motion .hero .word { transform: translateY(calc(var(--t, 0) * -40px)); opacity: calc(1 - var(--t, 0) * 1.2); }
+  html.motion .hero .stamp { transform: rotate(-4deg) scale(calc(1 + var(--t, 0) * .3)); }
+  html.motion.pin .gta { height: 300vh; }
+  html.motion.pin .gta-stage { position: sticky; top: 60px; height: calc(100vh - 60px); display: grid; align-items: center; padding: 0; }
+  html.motion.pin .beats { position: relative; min-height: 18rem; }
+  html.motion.pin .beat { position: absolute; inset: 0; opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 24px)); }
+  html.motion.pin .dots { display: flex; gap: .5rem; margin-top: 1.5rem; }
+  html.motion.pin .dots i { width: 28px; height: 4px; background: var(--line); }
+  html.motion.pin .dots i.on { background: var(--dusk-pink); }
+  html.motion .cam .sun { transform: translateY(calc(var(--g, 0) * 40%)); }
+  html.motion .cam .palms { transform: translateX(calc(var(--g, 0) * -6%)); }
+  html.motion .card { opacity: calc(.2 + var(--t, 1) * .8); transform: translateY(calc((1 - var(--t, 1)) * 30px)); }
+  html.motion .card .bar i { transform: scaleX(var(--t, 1)); }
+  html.motion .phone { transform: translateY(calc((1 - var(--t, 1)) * 60px)); }
+  html.motion .phone:nth-child(2) { transform: translateY(calc((1 - var(--t, 1)) * 20px)); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Kings and Coffee home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="assets/crown.svg#c"/></svg>KingsAndCoffee
+    </a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#gta">GTA VI</a></li>
+      <li><a href="#warzone">Warzone</a></li>
+      <li><a href="#shorts">Shorts live</a></li>
+      <li><a href="#links">Links</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" data-scene="hero">
+  <span class="stamp" aria-hidden="true">LIVE</span>
+  <div class="wrap">
+    <svg class="crown" viewBox="0 0 64 64" role="img" aria-label="Kings and Coffee crown"><use href="assets/crown.svg#c"/></svg>
+    <h1 class="word">Kings<span class="and">&amp;</span>Coffee</h1>
+    <p>GTA VI and Call of Duty: Warzone. Clutches, dirty snipes, Vice City chaos, live.</p>
+    <div class="ctas">
+      <a class="btn" href="https://www.youtube.com/@KingsandCoffee">Watch on YouTube</a>
+      <a class="btn ghost" href="https://www.twitch.tv/kingsandcoffee">Twitch</a>
+    </div>
+  </div>
+</section>
+
+<section class="gta" id="gta" data-scene="gta" aria-labelledby="gta-h">
+  <div class="gta-stage">
+    <div class="wrap gta-grid">
+      <div class="cam" aria-hidden="true">
+        <div class="sun"></div>
+        <svg class="palms" viewBox="0 0 400 120" preserveAspectRatio="none"><path fill="#0B0B0D" d="M0 120V80h40l10-30 6 30h60l8-50 10 50h90l12-40 8 40h80l10-24 8 24h58v40z"/></svg>
+        <div class="sea"></div>
+        <span class="follow">FOLLOW</span>
+      </div>
+      <div>
+        <div class="beats">
+          <article class="beat"><p class="kicker">Scene 01</p><h2 id="gta-h">GTA VI. <em>Vice City</em> at dusk.</h2><p>Live gameplay and Shorts from the new Vice City, straight from the stream.</p></article>
+          <article class="beat"><p class="kicker">Scene 02</p><h2>Heists. Chases. <em>Chaos.</em></h2><p>The best moments get cut fast and posted the same night.</p></article>
+          <article class="beat"><p class="kicker">Scene 03</p><h2>Wear the <em>crown.</em></h2><p>Hit follow, jump in chat, and be there when it goes sideways.</p></article>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wz" id="warzone" data-scene="wz" aria-labelledby="wz-h">
+  <div class="wrap">
+    <p class="kicker">Call of Duty</p>
+    <h2 id="wz-h">Warzone. <span>No mercy.</span></h2>
+    <p class="lede">Clutches, dirty snipes and full-squad wipes. Rate the play, 1 to 10.</p>
+    <div class="cards">
+      <div class="card"><b>Clutches</b><p>One left, four to go. Hold your breath.</p><div class="bar"><i></i></div></div>
+      <div class="card"><b>Dirty snipes</b><p>Long range, no scope of mercy.</p><div class="bar"><i></i></div></div>
+      <div class="card"><b>Wipes</b><p>Whole squads, gone in seconds.</p><div class="bar"><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="shorts" id="shorts" data-scene="shorts" aria-labelledby="sh-h">
+  <div class="wrap shorts-grid">
+    <div>
+      <p class="kicker">Portrait streams</p>
+      <h2 id="sh-h">Shorts <span>live.</span></h2>
+      <p>Vertical live streams made for your phone. Catch them in the YouTube Shorts feed.</p>
+      <p style="margin-top:1.5rem"><a class="btn" href="https://www.youtube.com/@KingsandCoffee/shorts">Watch Shorts</a></p>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone"><div class="scene-a"></div><span class="tag">LIVE</span><div class="cap"></div></div>
+      <div class="phone"><div class="scene-b"></div><svg class="crown-mini" viewBox="0 0 64 64"><use href="assets/crown.svg#c"/></svg><span class="tag">LIVE</span></div>
+      <div class="phone"><div class="scene-a"></div><span class="tag">LIVE</span><div class="cap"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="links" id="links" aria-labelledby="ln-h">
+  <div class="wrap">
+    <h2 id="ln-h">Find the King</h2>
+    <div class="link-row">
+      <a class="btn" href="https://www.youtube.com/@KingsandCoffee">YouTube</a>
+      <a class="btn ghost" href="https://www.twitch.tv/kingsandcoffee">Twitch</a>
+      <a class="btn ghost" href="https://kick.com/kingsandcoffee">Kick</a>
+      <a class="btn ghost" href="https://www.tiktok.com/@kingsandcoffee">TikTok</a>
+    </div>
+    <footer class="foot"><p>&copy; 2026 Kings &amp; Coffee. GTA VI and Call of Duty are trademarks of their owners; this is a fan creator site.</p></footer>
+  </div>
+</section>
+</main>
+
+<script>
+/* One rAF loop sets --t per scene. Nothing runs with reduced motion. */
+(() => {
+  if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+  const root = document.documentElement;
+  root.classList.add("motion");
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const set = (el, n, v) => el.style.setProperty(n, v.toFixed(3));
+  const hero = document.querySelector(".hero");
+  const gta = document.querySelector(".gta");
+  const cam = document.querySelector(".cam");
+  const beats = [...document.querySelectorAll(".beat")];
+  const dots = [...document.querySelectorAll(".dots i")];
+  const reveal = [...document.querySelectorAll(".card, .phones")];
+  const pinQuery = matchMedia("(min-width: 900px) and (min-height: 640px)");
+  const setPin = () => root.classList.toggle("pin", pinQuery.matches);
+  setPin(); pinQuery.addEventListener("change", () => { setPin(); req(); });
+  let frame = 0;
+  const draw = () => {
+    frame = 0;
+    const vh = innerHeight;
+    const h = hero.getBoundingClientRect();
+    set(hero, "--t", clamp(-h.top / h.height));
+    const g = gta.getBoundingClientRect();
+    if (root.classList.contains("pin")) {
+      const p = clamp(-g.top / Math.max(1, g.height - vh));
+      set(cam, "--g", p);
+      const s = p * beats.length;
+      beats.forEach((b, i) => {
+        const fi = i === 0 ? 1 : clamp((s - i + 0.1) / 0.2);
+        const fo = i === beats.length - 1 ? 1 : clamp((i + 1 - s + 0.1) / 0.2);
+        set(b, "--o", Math.min(fi, fo));
+      });
+      dots.forEach((d, i) => d.classList.toggle("on", s >= i));
+    } else {
+      set(cam, "--g", clamp((vh - g.top) / (vh + g.height)));
+    }
+    reveal.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const t = clamp((vh - r.top) / (vh * 0.5));
+      (el.classList.contains("phones") ? [...el.children] : [el]).forEach((c) => set(c, "--t", t));
+    });
+  };
+  const req = () => { if (!frame) frame = requestAnimationFrame(draw); };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+  draw();
+})();
+</script>
+</body>
+</html>
