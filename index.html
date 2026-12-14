@@ -12,7 +12,7 @@
   --ink: #0B0B0D; --ink-2: #141418; --slate: #2B2F36; --line: #33363D;
   --bone: #F7F8F1; --bone-dim: #B9BAB2;
   --crown: #D91E18; --hot: #FF003A; --stamp: #ED230D;
-  --dusk-1: #1B1036; --dusk-2: #FF6A3D; --dusk-pink: #FF4FA3; --dusk-teal: #22D3C5; --cam: #2E7BFF;
+  --dusk-1: #1B1036; --dusk-2: #FF6A3D; --dusk-pink: #FF4FA3; --dusk-teal: #22D3C5; --cam: #2E7BFF; --dusk-mid: #4A1E5C;
   --wz-crimson: #A3161A; --wz-bone: #E9E3D3;
   --sub: #FFE44D;
   --r-sm: 4px; --r-md: 8px;
@@ -53,7 +53,7 @@ p { margin: 0; max-width: 60ch; }
 /* Hero */
 .hero { position: relative; min-height: calc(100svh - 60px); display: grid; place-items: center; text-align: center; padding: 4rem 0; overflow: hidden; }
 .hero .crown { width: min(220px, 45vw); margin: 0 auto 1.5rem; }
-.word { font-size: clamp(3.4rem, 15vw, 11rem); font-style: italic; }
+.word { font-size: clamp(2.6rem, 12.5vw, 11rem); font-style: italic; white-space: nowrap; overflow-wrap: normal; }
 .word .and { color: var(--hot); }
 .hero p { margin: 1.5rem auto 2rem; color: var(--bone-dim); font-size: 1.15rem; }
 .hero .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
@@ -63,7 +63,7 @@ p { margin: 0; max-width: 60ch; }
 .gta { position: relative; background: linear-gradient(180deg, var(--ink), var(--dusk-1)); }
 .gta-stage { padding: 5rem 0; }
 .gta-grid { display: grid; gap: 2.5rem; align-items: center; }
-.cam { position: relative; aspect-ratio: 16 / 9; clip-path: var(--chamfer); background: linear-gradient(180deg, var(--dusk-1) 0%, #4A1E5C 45%, var(--dusk-2) 100%); overflow: hidden; }
+.cam { position: relative; aspect-ratio: 16 / 9; clip-path: var(--chamfer); background: linear-gradient(180deg, var(--dusk-1) 0%, var(--dusk-mid) 45%, var(--dusk-2) 100%); overflow: hidden; }
 .cam::after { content: ""; position: absolute; inset: 0; border: 4px solid var(--cam); clip-path: var(--chamfer); pointer-events: none; }
 .cam .sun { position: absolute; left: 50%; bottom: 18%; width: 34%; aspect-ratio: 1; margin-left: -17%; border-radius: 50%; background: linear-gradient(180deg, var(--sub), var(--dusk-2)); }
 .cam .sea { position: absolute; inset: auto 0 0 0; height: 22%; background: var(--dusk-1); }
@@ -167,7 +167,7 @@ p { margin: 0; max-width: 60ch; }
     <div class="wrap gta-grid">
       <div class="cam" aria-hidden="true">
         <div class="sun"></div>
-        <svg class="palms" viewBox="0 0 400 120" preserveAspectRatio="none"><path fill="#0B0B0D" d="M0 120V80h40l10-30 6 30h60l8-50 10 50h90l12-40 8 40h80l10-24 8 24h58v40z"/></svg>
+        <svg class="palms" viewBox="0 0 400 120" preserveAspectRatio="none"><path fill="var(--ink)" d="M0 120V80h40l10-30 6 30h60l8-50 10 50h90l12-40 8 40h80l10-24 8 24h58v40z"/></svg>
         <div class="sea"></div>
         <span class="follow">FOLLOW</span>
       </div>
