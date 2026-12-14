@@ -36,7 +36,8 @@
 .text-component__text--body a { color: var(--kc-hot) !important; }
 
 /* Navbar */
-.navbar, .navbar-container { background: color-mix(in srgb, var(--kc-ink) 92%, transparent) !important; border-bottom: 1px solid var(--kc-line); }
+.navbar, .navbar-container { background: var(--kc-ink) !important; border-bottom: 1px solid var(--kc-line); }
+.site-section { scroll-margin-top: 84px; }
 #main-app .navbar-links-item span, #main-app .navbar-menu__login {
   font-family: var(--kc-display) !important; font-size: 1.25rem !important; letter-spacing: .08em; text-transform: uppercase; color: var(--kc-bone) !important;
 }
@@ -52,8 +53,14 @@
 #main-app .site-canvas-body .button--sqr, #main-app .site-canvas-body .button--checkout, #main-app .navbar-menu__login { background: var(--kc-slate) !important; }
 .site-canvas-body .button:focus-visible, .site-canvas-body .cs-button:focus-visible { outline: 2px solid var(--kc-sub); outline-offset: 3px; }
 
-/* Live stream: blue-free crown-red cam frame */
-.live-stream__video-container { border: 4px solid var(--kc-crown); clip-path: var(--kc-chamfer); }
+/* Live stream: blue-free crown-red cam frame + clean offline fallback */
+.live-stream__video-container { border: 4px solid var(--kc-crown); clip-path: var(--kc-chamfer); background: var(--kc-ink-2) !important; }
+.live-stream-youtube__iframe:empty { display: grid !important; place-items: center; min-height: 180px; }
+.live-stream-youtube__iframe:empty::before {
+  content: "OFFLINE RIGHT NOW — CATCH THE NEXT LIVE ON YOUTUBE & TWITCH";
+  font-family: var(--kc-display); font-size: clamp(1.2rem, 3vw, 1.8rem); letter-spacing: .08em;
+  color: var(--kc-bone-dim); text-align: center; padding: 1.5rem;
+}
 
 /* Video playlist */
 .video-playlist__thumbnail-overlay { background: color-mix(in srgb, var(--kc-ink) 45%, transparent) !important; }
@@ -63,8 +70,9 @@
 .carousel-3d-controls a, .carousel-3d-controls i { color: var(--kc-crown) !important; }
 
 /* Merch */
-.merch-featured__product { background: var(--kc-ink-2) !important; clip-path: var(--kc-chamfer); border-radius: 0 !important; }
-.merch-featured__name { font-family: var(--kc-display) !important; font-size: 1.3rem !important; letter-spacing: .03em; text-transform: uppercase; }
+.merch-featured__products { align-items: stretch !important; }
+.merch-featured__product { background: var(--kc-ink-2) !important; clip-path: var(--kc-chamfer); border-radius: 0 !important; display: flex !important; flex-direction: column; justify-content: space-between; height: 100%; }
+.merch-featured__name { font-family: var(--kc-display) !important; font-size: 1.3rem !important; letter-spacing: .03em; text-transform: uppercase; min-height: 2.8em; }
 .merch-price { color: var(--kc-sub) !important; font-family: var(--kc-display) !important; font-size: 1.3rem !important; }
 
 /* Socials (stats) */
@@ -73,9 +81,15 @@
 .stats__info, .stats__info span { font-family: var(--kc-display) !important; letter-spacing: .06em; color: var(--kc-bone) !important; }
 .stats__icon, .stats__icon i { color: var(--kc-crown) !important; }
 
-/* Tip box */
+/* Tip box — high-contrast readable inputs, placeholders, and disabled CTA */
 .tip, .tip__section { background: var(--kc-ink-2) !important; border-radius: 8px !important; }
-.tip input, .tip textarea { background: var(--kc-ink) !important; color: var(--kc-bone) !important; border: 1px solid var(--kc-line) !important; border-radius: 4px !important; }
+.tip input, .tip textarea, .tip__amount-input, .tip__input {
+  background: var(--kc-ink) !important; color: var(--kc-bone) !important;
+  -webkit-text-fill-color: var(--kc-bone) !important;
+  border: 1px solid var(--kc-line) !important; border-radius: 4px !important;
+}
+.tip input::placeholder, .tip textarea::placeholder { color: var(--kc-bone-dim) !important; opacity: 1 !important; -webkit-text-fill-color: var(--kc-bone-dim) !important; }
+.tip .button[disabled], .tip button:disabled { opacity: 0.72 !important; color: var(--kc-bone) !important; background: var(--kc-slate) !important; }
 .tip-freq__item { border-radius: 4px !important; border: 1px solid var(--kc-line) !important; }
 .tip-freq__item--selected { background: var(--kc-crown) !important; border-color: var(--kc-crown) !important; color: var(--kc-bone) !important; }
 

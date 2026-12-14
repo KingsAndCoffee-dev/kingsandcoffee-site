@@ -49,6 +49,7 @@ p { margin: 0; max-width: 60ch; }
 .nav ul a { text-decoration: none; color: var(--bone-dim); }
 .nav ul a:hover { color: var(--bone); }
 @media (max-width: 640px) { .nav ul { display: none; } }
+section[id] { scroll-margin-top: 72px; }
 
 /* Hero */
 .hero { position: relative; min-height: calc(100svh - 60px); display: grid; place-items: center; text-align: center; padding: 4rem 0; overflow: hidden; }
@@ -115,26 +116,26 @@ p { margin: 0; max-width: 60ch; }
 /* Punch-ups */
 .w { display: inline-block; }
 .cam .skyline { position: absolute; inset: auto 0 22% 0; height: 30%; }
-.cam .scan { position: absolute; inset: 0 auto 0 0; width: 18%; width: 6%; background: color-mix(in srgb, var(--cam) 55%, transparent); opacity: 0; }
+.cam .scan { position: absolute; inset: 0 auto 0 0; width: 6%; background: color-mix(in srgb, var(--cam) 55%, transparent); opacity: 0; }
 .wz, .shorts, .links, .hero { overflow: clip; }
 .rate { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .8rem; margin-top: 2rem; font-family: var(--display); text-transform: uppercase; }
 .rate-q { font-size: 1.4rem; letter-spacing: .08em; color: var(--bone-dim); flex-basis: 100%; }
 .rate b { font-weight: 400; font-size: clamp(5rem, 22vw, 11rem); line-height: .8; color: var(--crown); font-variant-numeric: tabular-nums; min-width: 2ch; }
 .rate-of { font-size: 2.4rem; color: var(--wz-bone); }
 @media (prefers-reduced-motion: no-preference) {
-  html.motion .slam .w { opacity: 0; transform: translateY(-.5em) scale(1.35); transition: opacity .25s ease-out, transform .35s cubic-bezier(.2,1.6,.4,1); transition-delay: calc(var(--i) * 110ms); }
+  html.motion .slam .w { opacity: 0; transform: translateY(-.35em) scale(1.18); transition: opacity .22s ease-out, transform .28s cubic-bezier(.2,1.5,.4,1); transition-delay: calc(var(--i) * 60ms); }
   html.motion .slam.in .w { opacity: 1; transform: none; }
   html.motion .hero .word.slam { opacity: calc(1 - var(--t, 0) * 1.2); }
   html.motion .hero .stamp { animation: thump .5s cubic-bezier(.2,1.8,.4,1) .45s both; }
   @keyframes thump { from { opacity: 0; transform: rotate(-4deg) scale(2.4); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
-  html.motion   html.motion .cam .skyline { transform: translateX(calc(var(--g, 0) * -3%)); }
+  html.motion .cam .skyline { transform: translateX(calc(var(--g, 0) * -3%)); }
   html.motion .cam .sea { transform: translateY(calc(var(--g, 0) * -8%)); }
   html.motion .cam .scan { opacity: .9; transform: translateX(calc(var(--g, 0) * 1600%)); }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
   html.motion .fan .card { transform: translateX(calc((1 - var(--t, 1)) * var(--fx, 0) * 1%)) rotate(calc((1 - var(--t, 1)) * var(--fr, 0) * 1deg)); }
-  html.motion .fan .card:nth-child(1) { --fx: 60; --fr: -10; }
-  html.motion .fan .card:nth-child(3) { --fx: -60; --fr: 10; }
+  html.motion .fan .card:nth-child(1) { --fx: 14; --fr: -3; }
+  html.motion .fan .card:nth-child(3) { --fx: -14; --fr: 3; }
 }
 
 /* Motion: only with no-preference + html.motion; transform and opacity only. */
@@ -298,13 +299,13 @@ p { margin: 0; max-width: 60ch; }
     drawCount(vh);
   reveal.forEach((el) => {
       const r = el.getBoundingClientRect();
-      const t = clamp((vh - r.top) / (vh * 0.5));
+      const t = clamp((vh - r.top) / (vh * 0.35));
       (el.classList.contains("phones") ? [...el.children] : [el]).forEach((c) => set(c, "--t", t));
     });
   };
   const count = document.querySelector("[data-count]");
   const wz = document.querySelector(".wz");
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("in", e.isIntersecting)), { threshold: 0.4 });
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("in", e.isIntersecting)), { threshold: 0.15 });
   document.querySelectorAll(".slam").forEach((el) => io.observe(el));
   const drawCount = (vh) => {
     const r = wz.getBoundingClientRect();
