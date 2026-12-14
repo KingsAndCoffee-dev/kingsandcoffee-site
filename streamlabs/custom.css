@@ -1,0 +1,93 @@
+/* Kings & Coffee: Streamlabs Creator Site custom CSS.
+   Paste into Streamlabs > Creator Site > Custom CSS. Matches the kingsandcoffee-site look:
+   ink / bone / crown red, Bebas display type, chamfered boxes, no pills. */
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+:root {
+  --kc-ink: #0B0B0D; --kc-ink-2: #141418; --kc-slate: #2B2F36; --kc-line: #33363D;
+  --kc-bone: #F7F8F1; --kc-bone-dim: #B9BAB2;
+  --kc-crown: #D91E18; --kc-hot: #FF003A; --kc-stamp: #ED230D; --kc-sub: #FFE44D;
+  --kc-display: "Bebas Neue", Impact, "Arial Narrow Bold", sans-serif;
+  --kc-chamfer: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* Page */
+.site-canvas-body, .site-canvas-background { background: var(--kc-ink) !important; }
+.site-canvas-background-overlay { background: none !important; }
+.site-canvas-body, .site-canvas-body p, .text-component__text--body { color: var(--kc-bone) !important; }
+.site-canvas-body { overflow-x: hidden; }
+.site-section { border-bottom: 1px solid var(--kc-line); }
+.site-section--first { border-bottom: 6px solid var(--kc-crown); }
+
+/* Headings (Streamlabs text blocks use h3; #main-app wins over the site font setting) */
+#main-app .site-canvas-body h1, #main-app .site-canvas-body h2, #main-app .site-canvas-body h3,
+#main-app .site-canvas-body h3 *, #main-app .section__title {
+  font-family: var(--kc-display) !important; font-weight: 400 !important;
+  text-transform: uppercase; letter-spacing: .03em; line-height: .95; color: var(--kc-bone) !important;
+}
+#main-app .site-canvas-body h3, #main-app .section__title { font-size: clamp(2rem, 6vw, 3.4rem) !important; }
+/* Site title: first text block */
+#main-app .site-section--first .text-component__text--body h3:first-child {
+  font-size: clamp(3rem, 11vw, 7rem) !important; font-style: italic;
+}
+#main-app .site-section--first .text-component__text--body h3:first-child::after {
+  content: ""; display: block; width: 72px; height: 6px; margin-top: .6rem; background: var(--kc-crown);
+}
+.text-component__text--body a { color: var(--kc-hot) !important; }
+
+/* Navbar */
+.navbar, .navbar-container { background: color-mix(in srgb, var(--kc-ink) 92%, transparent) !important; border-bottom: 1px solid var(--kc-line); }
+#main-app .navbar-links-item span, #main-app .navbar-menu__login {
+  font-family: var(--kc-display) !important; font-size: 1.25rem !important; letter-spacing: .08em; text-transform: uppercase; color: var(--kc-bone) !important;
+}
+.navbar-links-item:hover span { color: var(--kc-hot) !important; }
+
+/* Buttons: chamfered, never pill */
+#main-app .site-canvas-body .button, #main-app .site-canvas-body .cs-button, #main-app .merch__visit-store {
+  font-family: var(--kc-display) !important; font-size: 1.3rem !important; letter-spacing: .06em; text-transform: uppercase;
+  border-radius: 0 !important; clip-path: var(--kc-chamfer); border: 0 !important;
+  background: var(--kc-crown) !important; color: var(--kc-bone) !important;
+}
+#main-app .site-canvas-body .button:hover, #main-app .site-canvas-body .cs-button:hover { background: var(--kc-hot) !important; }
+#main-app .site-canvas-body .button--sqr, #main-app .site-canvas-body .button--checkout, #main-app .navbar-menu__login { background: var(--kc-slate) !important; }
+.site-canvas-body .button:focus-visible, .site-canvas-body .cs-button:focus-visible { outline: 2px solid var(--kc-sub); outline-offset: 3px; }
+
+/* Live stream: blue-free crown-red cam frame */
+.live-stream__video-container { border: 4px solid var(--kc-crown); clip-path: var(--kc-chamfer); }
+
+/* Video playlist */
+.video-playlist__thumbnail-overlay { background: color-mix(in srgb, var(--kc-ink) 45%, transparent) !important; }
+.video-playlist__thumbnail-title-text { font-family: var(--kc-display) !important; font-size: 1.15rem !important; letter-spacing: .04em; text-transform: uppercase; color: var(--kc-bone) !important; }
+.carousel-3d-slide { border: 3px solid var(--kc-line) !important; border-radius: 8px !important; }
+.carousel-3d-slide.current { border-color: var(--kc-crown) !important; }
+.carousel-3d-controls a, .carousel-3d-controls i { color: var(--kc-crown) !important; }
+
+/* Merch */
+.merch-featured__product { background: var(--kc-ink-2) !important; clip-path: var(--kc-chamfer); border-radius: 0 !important; }
+.merch-featured__name { font-family: var(--kc-display) !important; font-size: 1.3rem !important; letter-spacing: .03em; text-transform: uppercase; }
+.merch-price { color: var(--kc-sub) !important; font-family: var(--kc-display) !important; font-size: 1.3rem !important; }
+
+/* Socials (stats) */
+.stats__block { background: var(--kc-slate) !important; clip-path: var(--kc-chamfer); border-radius: 0 !important; border: 0 !important; }
+.stats__block:hover { background: var(--kc-line) !important; }
+.stats__info, .stats__info span { font-family: var(--kc-display) !important; letter-spacing: .06em; color: var(--kc-bone) !important; }
+.stats__icon, .stats__icon i { color: var(--kc-crown) !important; }
+
+/* Tip box */
+.tip, .tip__section { background: var(--kc-ink-2) !important; border-radius: 8px !important; }
+.tip input, .tip textarea { background: var(--kc-ink) !important; color: var(--kc-bone) !important; border: 1px solid var(--kc-line) !important; border-radius: 4px !important; }
+.tip-freq__item { border-radius: 4px !important; border: 1px solid var(--kc-line) !important; }
+.tip-freq__item--selected { background: var(--kc-crown) !important; border-color: var(--kc-crown) !important; color: var(--kc-bone) !important; }
+
+/* Footer */
+.footer-container { background: var(--kc-ink) !important; border-top: 1px solid var(--kc-line); }
+.footer-container, .footer-container a, .powered-by { color: var(--kc-bone-dim) !important; }
+
+/* Hover motion only when allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .site-canvas-body .button, .site-canvas-body .cs-button, .stats__block { transition: background .2s, transform .2s; }
+  .stats__block:hover, .site-canvas-body .button:hover { transform: translateY(-2px); }
+}
+
+/* Log in button: chamfer, no rounded ends */
+#main-app .navbar-menu__login { border-radius: 0 !important; clip-path: var(--kc-chamfer); }
